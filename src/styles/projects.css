@@ -1,0 +1,642 @@
+/* ==========================================================================
+   Projects Grid (#proyectos), Detail Modal & Typographic Marquee (.nastro)
+   ========================================================================== */
+
+.sezione-testa {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: end;
+  margin-bottom: clamp(36px, 5vw, 60px);
+}
+
+.sezione-testa-sx {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sezione-testa-dx {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.filtri-pillole {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filtro-btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--raggio-pill);
+  border: 1px solid rgba(30, 39, 71, 0.16);
+  background: var(--bianco);
+  color: var(--notte);
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 180ms var(--curva),
+    color 180ms var(--curva),
+    border-color 180ms var(--curva);
+}
+
+.filtro-btn:active {
+  transform: scale(0.97);
+}
+
+.filtro-btn.is-active {
+  background: var(--notte);
+  color: var(--bianco);
+  border-color: var(--notte);
+}
+
+/* 2-Column Editorial Pathway Cards (.schede-grid) */
+.schede-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 3.2vw, 44px) clamp(22px, 2.8vw, 36px);
+}
+
+.scheda {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cornice-scheda {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.4;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid rgba(30, 39, 71, 0.08);
+  border-radius: var(--raggio);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: var(--ombra-card);
+  transition: transform 300ms var(--curva), box-shadow 300ms var(--curva);
+}
+
+.cornice-scheda:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cornice-scheda:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ombra-polaroid);
+  }
+}
+
+.cornice-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  z-index: 2;
+}
+
+.cornice-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--raggio-pill);
+  background: rgba(255, 253, 250, 0.82);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--notte);
+}
+
+.cornice-badge {
+  height: 26px;
+  padding: 0 11px;
+  border-radius: var(--raggio-pill);
+  background: rgba(30, 39, 71, 0.88);
+  color: var(--bianco);
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.cornice-media {
+  flex: 1;
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bianco);
+  border: 1px solid rgba(30, 39, 71, 0.09);
+  box-shadow: 0 14px 28px -18px rgba(30, 39, 71, 0.36);
+}
+
+.cornice-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--curva);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cornice-scheda:hover .cornice-media img {
+    transform: scale(1.04);
+  }
+}
+
+/* Tactile UI Mockup for Senior Concept Case Studies */
+.cornice-mockup {
+  flex: 1;
+  min-height: 0;
+  border-radius: 14px;
+  background: var(--carta);
+  border: 1px solid rgba(30, 39, 71, 0.12);
+  box-shadow: 0 16px 32px -20px rgba(30, 39, 71, 0.38);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 360ms var(--curva);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cornice-scheda:hover .cornice-mockup {
+    transform: translateY(-2px);
+  }
+}
+
+.mockup-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--velo);
+  background: var(--foglio);
+}
+
+.mockup-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(30, 39, 71, 0.22);
+}
+
+.mockup-bar i:first-child {
+  background: var(--corallo);
+}
+
+.mockup-bar span {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tenue-muted);
+}
+
+.mockup-body {
+  flex: 1;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mockup-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--notte);
+  color: var(--bianco);
+  font-family: var(--corsivo);
+  font-style: italic;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.mockup-stats {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.mockup-stats div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--foglio);
+  border: 1px solid var(--velo);
+}
+
+.mockup-stats strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--notte);
+}
+
+.mockup-stats span {
+  display: block;
+  font-size: 11px;
+  color: var(--tenue-muted);
+  margin-top: 2px;
+}
+
+.scheda-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-inline: 4px;
+}
+
+.scheda-etichette {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--corallo-testo);
+}
+
+.scheda-titolo {
+  margin: 0;
+}
+
+.scheda-titolo button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: calc(clamp(22px, 2vw, 31px) * var(--tt));
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--notte);
+  transition: color 200ms ease;
+}
+
+.scheda-titolo .freccia {
+  display: inline-flex;
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateX(-6px);
+  transition: width 260ms var(--curva), opacity 220ms var(--curva), transform 260ms var(--curva);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scheda:hover .scheda-titolo button {
+    color: var(--corallo-testo);
+  }
+  .scheda:hover .scheda-titolo .freccia {
+    width: 24px;
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.scheda-desc {
+  margin: 0;
+  font-size: calc(15px * var(--t));
+  color: var(--tenue);
+  line-height: 1.55;
+}
+
+.scheda-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.scheda-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.scheda-link span {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--raggio-pill);
+  border: 1px solid rgba(30, 39, 71, 0.16);
+  background: var(--bianco);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--notte);
+  transition: background-color 180ms var(--curva), color 180ms var(--curva), border-color 180ms var(--curva);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scheda-link span:hover {
+    background: var(--notte);
+    color: var(--bianco);
+    border-color: var(--notte);
+  }
+}
+
+.scheda-apri {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--notte);
+  transition: color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scheda-apri:hover {
+    color: var(--corallo-testo);
+  }
+}
+
+/* ==========================================================================
+   Typographic Marquee Strip (.nastro)
+   ========================================================================== */
+
+.nastro {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(22px, 3vw, 34px) 0;
+  border-top: 1px solid var(--velo);
+  border-bottom: 1px solid var(--velo);
+  background: var(--carta);
+}
+
+.nastro-traccia {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nastro:hover .nastro-traccia {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.nastro-voce {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(22px, 3vw, 40px);
+  padding-right: clamp(22px, 3vw, 40px);
+  font-size: calc(clamp(30px, 4.4vw, 66px) * var(--tt));
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--notte);
+  white-space: nowrap;
+}
+
+.nastro-cerchio {
+  display: inline-block;
+  width: clamp(24px, 2.6vw, 38px);
+  height: clamp(24px, 2.6vw, 38px);
+  border-radius: 999px;
+  border: 1.5px solid var(--corallo);
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 3px,
+    rgba(226, 85, 63, 0.55) 3px,
+    rgba(226, 85, 63, 0.55) 5px
+  );
+  flex-shrink: 0;
+}
+
+html.fermo .nastro-traccia {
+  animation: none;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: center;
+  gap: 12px 24px;
+  padding-inline: var(--margine);
+}
+
+html.fermo .nastro-voce[aria-hidden='true'] {
+  display: none;
+}
+
+/* ==========================================================================
+   Project / Activity Detail Modal
+   ========================================================================== */
+
+.modale-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  background: rgba(12, 16, 34, 0.58);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 3vw, 32px);
+  animation: fadeBackdrop 180ms var(--ease-out);
+}
+
+@keyframes fadeBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modale-carta {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--carta);
+  border: 1px solid var(--velo);
+  border-radius: var(--raggio);
+  padding: clamp(22px, 3.2vw, 36px);
+  box-shadow: var(--ombra-elevata);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: popModal 220ms var(--curva);
+}
+
+@keyframes popModal {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modale-chiudi {
+  position: sticky;
+  top: 0;
+  align-self: flex-end;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--velo-strong);
+  background: var(--bianco);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: -36px;
+  z-index: 2;
+  transition: transform 140ms var(--ease-out), background-color 180ms ease;
+}
+
+.modale-chiudi:active {
+  transform: scale(0.95);
+}
+
+.modale-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 44px;
+}
+
+.modale-subtitle {
+  margin: 0;
+  font-size: 16px;
+  color: var(--tenue);
+}
+
+.modale-media {
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px solid var(--velo);
+}
+
+.modale-media img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.modale-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.modale-metric-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--foglio);
+  border: 1px solid var(--velo);
+}
+
+.modale-metric-box span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tenue-muted);
+}
+
+.modale-metric-box strong {
+  display: block;
+  font-size: 16px;
+  color: var(--notte);
+  margin-top: 2px;
+}
+
+.modale-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--tenue);
+}
+
+.modale-body > p {
+  margin: 0;
+}
+
+.modale-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.modale-notes > div {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--crema-soft);
+  border: 1px solid var(--velo);
+}
+
+.modale-note-title {
+  display: block;
+  font-size: 22px;
+  color: var(--corallo-testo);
+  margin-bottom: 4px;
+}
+
+.modale-notes p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.modale-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--velo);
+}
+
+@media (max-width: 900px) {
+  .sezione-testa,
+  .schede-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mockup-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .modale-metrics,
+  .modale-notes {
+    grid-template-columns: 1fr;
+  }
+}
