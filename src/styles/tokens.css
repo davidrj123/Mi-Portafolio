@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Design System Tokens — Editorial Notebook Aesthetic
+   Adapted from pedagogiaparma.it/en/ & Figma Simple Design System references
+   (Figma file: Mi Portafolio - Referencias UI)
+   ========================================================================== */
+
+:root {
+  /* Paper & Surface Neutrals */
+  --foglio: #f7f3ec;
+  --carta: #fffdf8;
+  --crema: #f1eadf;
+  --crema-soft: #f6efe6;
+  --bianco: #fffdfa;
+  --alba: #e9ecf1;
+
+  /* Ink & Typography Colors */
+  --notte: #1e2747;
+  --notte-profonda: #0c1022;
+  --grafite: #2e3036;
+  --tenue: rgba(30, 39, 71, 0.84);
+  --tenue-muted: rgba(30, 39, 71, 0.62);
+  --velo: rgba(30, 39, 71, 0.12);
+  --velo-strong: rgba(30, 39, 71, 0.24);
+  --quadretto: rgba(127, 169, 198, 0.22);
+
+  /* Brand & Semantic Accents */
+  --corallo: #e2553f;
+  --corallo-testo: #b5371f;
+  --rosa: #f2b2a3;
+  --azzurro: #9cc3da;
+  --salvia: #a9c4a2;
+  --miele: #edbe5a;
+  --oro: #c98e2b;
+  --oro-chiaro: #f2c46e;
+  --ambra: #e58a3a;
+  --verde-vivo: #17803f;
+
+  /* Typography Families */
+  --grotesk: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --corsivo: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --mano: 'Caveat', 'Segoe Print', cursive;
+
+  /* Accessibility Text Scale Multipliers */
+  --t: 1;
+  --tt: 1;
+
+  /* Layout Rhythm & Spacing (Figma Simple Design System 8px grid) */
+  --margine: clamp(18px, 3vw, 44px);
+  --larga: 1320px;
+  --testata: 82px;
+  --raggio: clamp(18px, 1.9vw, 28px);
+  --raggio-sm: 14px;
+  --raggio-pill: 999px;
+
+  /* Shadows — Soft Navy-Tinted Elevation */
+  --ombra-card: 0 1px 0 rgba(30, 39, 71, 0.06), 0 18px 40px -22px rgba(30, 39, 71, 0.28);
+  --ombra-polaroid: 0 1px 0 rgba(30, 39, 71, 0.07), 0 22px 44px -20px rgba(30, 39, 71, 0.34);
+  --ombra-elevata: 0 34px 60px -40px rgba(30, 39, 71, 0.5);
+
+  /* Motion Curves */
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Larger text accessibility mode (A+ toggle) */
+html.testo-grande {
+  --t: 1.18;
+  --tt: 1.08;
+}
+
+/* Reduced motion & Pause animations toggle */
+html.fermo *,
+html.fermo *::before,
+html.fermo *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --testata: 68px;
+    --tenue: rgba(30, 39, 71, 0.9);
+  }
+}
