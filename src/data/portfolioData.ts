@@ -24,6 +24,9 @@ export interface ProjectItem {
   reflection: string;
   image?: string;
   imageAlt: string;
+  imageFit?: 'cover' | 'contain';
+  imagePosition?: string;
+  imageBg?: string;
   accentGlyph: string;
   repoUrl?: string;
   liveUrl?: string;
@@ -198,6 +201,8 @@ export const PROJECTS: ProjectItem[] = [
       'Demostró cómo una arquitectura JavaScript ordenada convierte una interfaz estática en una experiencia fluida que responde con precisión al usuario.',
     image: './assets/projects/banconova.webp',
     imageAlt: 'Ilustración original de la aplicación BancoNova',
+    imageFit: 'contain',
+    imageBg: '#0c1022',
     accentGlyph: 'BN',
     repoUrl: 'https://github.com/davidrj123/Portafolios-profesionales-web',
   },
@@ -225,7 +230,9 @@ export const PROJECTS: ProjectItem[] = [
       'Diseño de APIs de componentes predecibles, herencia controlada de tokens semánticos y pruebas de contraste e interacción por teclado.',
     reflection:
       'Un buen sistema de diseño no limita la creatividad: elimina fricción repetitiva y multiplica la consistencia visual en cada pantalla.',
+    image: './assets/projects/pulse-ui.jpg',
     imageAlt: 'Vista conceptual de componentes y tokens de PulseUI',
+    imageFit: 'cover',
     accentGlyph: 'UI',
     repoUrl: 'https://github.com/davidrj123/Mi-Portafolio',
   },
@@ -311,7 +318,9 @@ export const PROJECTS: ProjectItem[] = [
       'Diseño de interfaces densas en datos sin saturación visual, alineación tabular y control estricto de layout shift.',
     reflection:
       'En herramientas usadas a diario, la velocidad percibida y la claridad tipográfica valen más que cualquier adorno innecesario.',
+    image: './assets/projects/andesflow.jpg',
     imageAlt: 'Vista conceptual del panel analítico AndesFlow',
+    imageFit: 'cover',
     accentGlyph: 'AF',
     repoUrl: 'https://github.com/davidrj123/Mi-Portafolio',
   },
@@ -341,6 +350,8 @@ export const PROJECTS: ProjectItem[] = [
       'Programar en equipo enseña que el código limpio y las convenciones claras son la mejor herramienta de comunicación.',
     image: './assets/tasks/buen-dia-manos-hogar.webp',
     imageAlt: 'Evidencia del módulo Manos al Hogar en el proyecto Buen Día',
+    imageFit: 'cover',
+    imagePosition: 'top center',
     accentGlyph: 'BD',
     repoUrl: 'https://github.com/davidrj123/Portafolios-profesionales-web',
   },

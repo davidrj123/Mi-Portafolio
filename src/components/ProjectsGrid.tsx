@@ -78,8 +78,20 @@ export function ProjectsGrid({ onSelectProject }: ProjectsGridProps) {
                 </div>
 
                 {project.image ? (
-                  <div className="cornice-media">
-                    <img src={project.image} alt={project.imageAlt} loading="lazy" />
+                  <div
+                    className={`cornice-media ${project.imageFit === 'contain' ? 'cornice-media--contain' : ''}`}
+                    style={project.imageBg ? { backgroundColor: project.imageBg } : undefined}
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      loading="eager"
+                      decoding="async"
+                      style={{
+                        objectFit: project.imageFit ?? 'cover',
+                        objectPosition: project.imagePosition ?? 'center',
+                      }}
+                    />
                   </div>
                 ) : (
                   <div className="cornice-mockup" aria-hidden="true">
