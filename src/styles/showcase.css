@@ -1,0 +1,620 @@
+/* ==========================================================================
+   Polaroid Activities (#actividades), Process & Accordion (#proceso),
+   Ruled-Paper Testimonials (#testimonios), Contact (#contacto) & Navy Footer
+   ========================================================================== */
+
+/* 1. Staggered 3-Column Polaroid Activities Grid */
+.lab-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lab-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: var(--raggio-pill);
+  border: 1px solid rgba(30, 39, 71, 0.16);
+  background: var(--bianco);
+  color: var(--tenue-muted);
+}
+
+.lab-search input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--notte);
+  outline: none;
+}
+
+.articoli-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(26px, 3vw, 40px) clamp(20px, 2.4vw, 32px);
+  align-items: start;
+}
+
+/* Signature middle-column downward stagger from pedagogiaparma.it */
+.articolo-carta:nth-child(3n + 2) {
+  margin-top: clamp(24px, 4.5vh, 54px);
+}
+
+.articolo-carta {
+  position: relative;
+  background: var(--bianco);
+  border: 1px solid rgba(30, 39, 71, 0.08);
+  border-radius: 18px;
+  padding: 14px 14px 20px;
+  box-shadow: var(--ombra-polaroid);
+  transform: rotate(var(--card-rot, 0deg));
+  transition: transform 300ms var(--curva), box-shadow 300ms var(--curva);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .articolo-carta:hover {
+    transform: rotate(0deg) translateY(-5px);
+    box-shadow: var(--ombra-elevata);
+  }
+}
+
+.articolo-trigger {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.articolo-foto {
+  aspect-ratio: 3 / 2;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--crema);
+  border: 1px solid var(--velo);
+}
+
+.articolo-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms var(--curva);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .articolo-carta:hover .articolo-foto img {
+    transform: scale(1.05);
+  }
+}
+
+.articolo-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 4px;
+}
+
+.articolo-cat {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--tenue-muted);
+}
+
+.articolo-data {
+  font-size: 21px;
+  color: var(--corallo-testo);
+  line-height: 1;
+}
+
+.articolo-titolo {
+  margin: 0;
+  padding-inline: 4px;
+  font-size: calc(clamp(18px, 1.5vw, 22px) * var(--tt));
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--notte);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .articolo-carta:hover .articolo-titolo {
+    text-decoration: underline;
+    text-decoration-color: var(--corallo);
+    text-underline-offset: 4px;
+  }
+}
+
+.articolo-desc {
+  margin: 0;
+  padding-inline: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--tenue);
+}
+
+.articoli-more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
+.lab-vuoto {
+  padding: 48px 24px;
+  text-align: center;
+  border-radius: var(--raggio);
+  background: var(--carta);
+  border: 1px dashed var(--velo-strong);
+}
+
+.lab-vuoto .mano {
+  margin: 0 0 6px;
+  font-size: 32px;
+  color: var(--corallo-testo);
+}
+
+/* 2. 4-Step Process Cards (ol.passi) & Figma Accordion */
+.passi-grid {
+  list-style: none;
+  margin: 0 0 clamp(52px, 7vw, 88px);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.passo-carta {
+  background: var(--bianco);
+  border: 1px solid var(--velo);
+  border-radius: 22px;
+  padding: 24px 22px;
+  box-shadow: var(--ombra-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.passo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.passo-num {
+  font-family: var(--mano);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--corallo-testo);
+}
+
+.passo-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--raggio-pill);
+  background: var(--foglio);
+  color: var(--tenue);
+}
+
+.passo-carta h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.passo-carta p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--tenue);
+}
+
+/* Accordion (Figma Simple Design System pattern) */
+.faq-wrap {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(28px, 4.5vw, 60px);
+  align-items: start;
+  padding: clamp(26px, 3.5vw, 44px);
+  background: var(--carta);
+  border: 1px solid var(--velo);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra-card);
+}
+
+.faq-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-nota {
+  margin: 0;
+  font-size: 24px;
+  color: var(--corallo-testo);
+}
+
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--velo);
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--velo);
+}
+
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 4px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  transition: color 180ms ease;
+}
+
+.accordion-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 9px;
+  border-radius: var(--raggio-pill);
+  background: var(--crema);
+  color: var(--corallo-testo);
+  flex-shrink: 0;
+}
+
+.accordion-q {
+  flex: 1;
+  font-size: calc(16px * var(--t));
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--notte);
+}
+
+.accordion-chevron {
+  flex-shrink: 0;
+  color: var(--tenue-muted);
+  transition: transform 240ms var(--curva);
+}
+
+.accordion-item.is-open .accordion-chevron {
+  transform: rotate(180deg);
+  color: var(--corallo);
+}
+
+.accordion-panel {
+  padding: 0 4px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.accordion-panel[hidden] {
+  display: none;
+}
+
+.accordion-panel p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--tenue);
+}
+
+/* 3. Ruled-Paper Testimonials (.biglietto) */
+.voci-testa {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: clamp(36px, 5vw, 60px);
+}
+
+.voci-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px);
+  align-items: start;
+}
+
+.biglietto {
+  grid-column: 1 / span 6;
+  position: relative;
+  padding: clamp(32px, 4vw, 48px) clamp(26px, 3.5vw, 42px) clamp(28px, 3.5vw, 38px) clamp(48px, 5vw, 68px);
+  border-radius: 18px;
+  border: 1px solid rgba(30, 39, 71, 0.1);
+  box-shadow: var(--ombra-polaroid);
+  transform: rotate(var(--card-rot, -1deg));
+  background-color: var(--carta);
+  background-image:
+    linear-gradient(90deg, transparent 34px, rgba(226, 85, 63, 0.34) 34px, rgba(226, 85, 63, 0.34) 35.5px, transparent 35.5px),
+    repeating-linear-gradient(180deg, transparent 0 33px, rgba(127, 169, 198, 0.32) 33px 34px);
+}
+
+.biglietto-due {
+  grid-column: 7 / span 6;
+  margin-top: clamp(48px, 8vh, 110px);
+}
+
+.biglietto-citazione {
+  margin: 0 0 24px;
+  font-size: calc(clamp(24px, 2.3vw, 32px) * var(--t));
+  line-height: 1.32;
+  color: var(--notte);
+}
+
+.biglietto-piede {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--velo);
+}
+
+.biglietto-autore {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--corallo-testo);
+}
+
+.biglietto-ruolo {
+  display: block;
+  font-size: 13px;
+  color: var(--tenue-muted);
+}
+
+.biglietto-fonte {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: var(--raggio-pill);
+  background: var(--foglio);
+  color: var(--notte);
+}
+
+/* 4. Final Contact CTA (#contacto) */
+.finale-centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+}
+
+.finale-lead {
+  max-width: 54ch;
+}
+
+.finale-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.recapiti-grid {
+  width: 100%;
+  margin-top: clamp(28px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--velo);
+  border-bottom: 1px solid var(--velo);
+  text-align: left;
+}
+
+.recapito {
+  padding: 22px 18px;
+  border-right: 1px solid var(--velo);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.recapito:last-child {
+  border-right: 0;
+}
+
+.recapito-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tenue-muted);
+}
+
+.recapito a,
+.recapito > span:last-child {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--notte);
+  word-break: break-word;
+}
+
+/* 5. Dark Navy Rounded Footer (footer.piede) */
+.piede {
+  background: var(--notte);
+  color: var(--bianco);
+  border-radius: var(--raggio) var(--raggio) 0 0;
+  padding: clamp(56px, 7vw, 96px) 0 32px;
+}
+
+.piede-top {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(32px, 5vw, 72px);
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+.piede-titolo {
+  margin: 0 0 18px;
+  font-size: calc(clamp(34px, 4.4vw, 66px) * var(--tt));
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.piede-rosa {
+  color: var(--rosa);
+  font-size: 1.12em;
+}
+
+.piede-nota {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 253, 250, 0.74);
+}
+
+.piede-colonne {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.piede-titoletto {
+  margin: 0 0 14px;
+  font-size: 28px;
+  color: var(--rosa);
+  line-height: 1;
+}
+
+.piede-colonne ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.piede-colonne a,
+.piede-colonne span {
+  font-size: 14px;
+  color: rgba(255, 253, 250, 0.84);
+  transition: color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .piede-colonne a:hover {
+    color: var(--rosa);
+  }
+}
+
+.piede-fondo {
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 253, 250, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+  color: rgba(255, 253, 250, 0.72);
+}
+
+.piede-brand strong {
+  color: var(--rosa);
+  margin-right: 6px;
+}
+
+.piede-su {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: var(--raggio-pill);
+  border: 1px solid rgba(255, 253, 250, 0.22);
+  color: var(--bianco);
+  font-weight: 600;
+  transition: background-color 180ms var(--curva), color 180ms var(--curva);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .piede-su:hover {
+    background: var(--rosa);
+    color: var(--notte);
+    border-color: var(--rosa);
+  }
+}
+
+@media (max-width: 960px) {
+  .articoli-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .articolo-carta:nth-child(3n + 2) {
+    margin-top: 0;
+  }
+
+  .articolo-carta:nth-child(2n) {
+    margin-top: 24px;
+  }
+
+  .passi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .faq-wrap,
+  .piede-top {
+    grid-template-columns: 1fr;
+  }
+
+  .biglietto,
+  .biglietto-due {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .recapiti-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recapito {
+    border-bottom: 1px solid var(--velo);
+  }
+}
+
+@media (max-width: 600px) {
+  .articoli-grid,
+  .passi-grid,
+  .recapiti-grid,
+  .piede-colonne {
+    grid-template-columns: 1fr;
+  }
+
+  .articolo-carta:nth-child(2n) {
+    margin-top: 0;
+  }
+
+  .recapito {
+    border-right: 0;
+  }
+}
